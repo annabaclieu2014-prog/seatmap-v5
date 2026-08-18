@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Giáo viên — SeatMap V5</title>
+
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+<header class="top">
+
+  <div>
+    <h1 id="pageTitle">SEATMAP V5 — GIÁO VIÊN</h1>
+    <small id="pageSub">
+      Quản lý sơ đồ chỗ ngồi
+    </small>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat statLight">
+      <span>Đã chọn</span>
+      <b id="chosen">0</b>
+    </div>
+
+    <div class="stat statLight">
+      <span>Còn trống</span>
+      <b id="remaining">48</b>
+    </div>
+
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+  <!-- =====================================================
+       ĐĂNG NHẬP GIÁO VIÊN
+       ===================================================== -->
+
+  <section class="card" id="loginCard">
+
+    <h2>Đăng nhập giáo viên</h2>
+
+    <p class="muted">
+      Nhập mật khẩu giáo viên để quản lý lớp.
+    </p>
+
+    <div class="formrow">
+
+      <input
+        id="teacherPassword"
+        class="input"
+        type="password"
+        placeholder="Mật khẩu giáo viên"
+      >
+
+      <button
+        id="loginBtn"
+        class="btn"
+        type="button"
+      >
+        Đăng nhập
+      </button>
+
+    </div>
+
+    <div
+      id="loginMsg"
+      class="msg"
+      style="display:none"
+    ></div>
+
+  </section>
+
+
+  <!-- =====================================================
+       KHU VỰC QUẢN LÝ
+       ===================================================== -->
+
+  <section id="teacherApp" style="display:none">
+
+    <div class="grid">
+
+      <!-- =================================================
+           CỘT TRÁI
+           ================================================= -->
+
+      <aside>
+
+        <!-- TẠO LỚP -->
+
+        <section class="card">
+
+          <h2>Tạo lớp mới</h2>
+
+          <div class="formrow">
+
+            <input
+              id="newClassName"
+              class="input full"
+              maxlength="60"
+              placeholder="Ví dụ: 10A3"
+            >
+
+            <input
+              id="newSchoolYear"
+              class="input full"
+              maxlength="30"
+              placeholder="Ví dụ: 2026 - 2027"
+            >
+
+            <button
+              id="createClassBtn"
+              class="btn"
+              type="button"
+            >
+              + Tạo lớp
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- DANH SÁCH LỚP -->
+
+        <section class="card">
+
+          <h2>Danh sách lớp</h2>
+
+          <div
+            id="classList"
+            class="list"
+          ></div>
+
+        </section>
+
+
+        <!-- THÔNG TIN LỚP -->
+
+        <section
+          class="card"
+          id="classControl"
+          style="display:none"
+        >
+
+          <h2>Thông tin lớp</h2>
+
+          <div class="formrow">
+
+            <input
+              id="editClassName"
+              class="input full"
+              placeholder="Tên lớp"
+            >
+
+            <input
+              id="editSchoolYear"
+              class="input full"
+              placeholder="Năm học"
+            >
+
+            <button
+              id="saveClassBtn"
+              class="btn"
+              type="button"
+            >
+              Cập nhật lớp
+            </button>
+
+          </div>
+
+
+          <!-- TUẦN -->
+
+          <div class="weekBar">
+
+            <strong>Tuần:</strong>
+
+            <div class="weekButtons">
+
+              <button
+                class="weekBtn"
+                data-week="1"
+                type="button"
+              >
+                1
+              </button>
+
+              <button
+                class="weekBtn"
+                data-week="2"
+                type="button"
+              >
+                2
+              </button>
+
+              <button
+                class="weekBtn"
+                data-week="3"
+                type="button"
+              >
+                3
+              </button>
+
+              <button
+                class="weekBtn"
+                data-week="4"
+                type="button"
+              >
+                4
+              </button>
+
+            </div>
+
+            <button
+              id="nextWeekBtn"
+              class="btn mini"
+              type="button"
+            >
+              Tuần tiếp theo
+            </button>
+
+          </div>
+
+
+          <!-- NÚT RESET -->
+
+          <div class="formrow">
+
+            <button
+              id="resetBtn"
+              class="btn danger"
+              type="button"
+            >
+              Reset toàn bộ chỗ
+            </button>
+
+            <button
+              id="deleteClassBtn"
+              class="btn danger"
+              type="button"
+            >
+              Xóa lớp
+            </button>
+
+          </div>
+
+
+          <!-- CHIA SẺ -->
+
+          <div class="shareBox">
+
+            <div>
+
+              <label>
+                Link cho học sinh
+              </label>
+
+              <input
+                id="studentUrl"
+                class="input full"
+                readonly
+              >
+
+            </div>
+
+            <div class="shareActions">
+
+              <button
+                id="copyUrlBtn"
+                class="btn"
+                type="button"
+              >
+                Sao chép
+              </button>
+
+              <button
+                id="openStudentBtn"
+                class="btn gray"
+                type="button"
+              >
+                Mở trang học sinh
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- CHỨC VỤ -->
+
+          <h3>Chức vụ</h3>
+
+          <div class="formrow">
+
+            <input
+              id="roleName"
+              class="input"
+              maxlength="60"
+              placeholder="Ví dụ: Lớp trưởng"
+            >
+
+            <button
+              id="addRoleBtn"
+              class="btn"
+              type="button"
+            >
+              + Thêm
+            </button>
+
+          </div>
+
+          <div
+            id="roleList"
+            class="roleList"
+          ></div>
+
+        </section>
+
+      </aside>
+
+
+      <!-- =================================================
+           CỘT PHẢI — SƠ ĐỒ
+           ================================================= -->
+
+      <section>
+
+        <section class="card">
+
+          <div class="studentWeek">
+
+            <div>
+
+              <strong id="mapTitle">
+                CHƯA CHỌN LỚP
+              </strong>
+
+              <span id="mapYear">
+                —
+              </span>
+
+            </div>
+
+            <span class="live">
+              ● REALTIME
+            </span>
+
+          </div>
+
+
+          <div
+            id="teacherMsg"
+            class="msg"
+          >
+            Chọn một lớp để xem sơ đồ.
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SƠ ĐỒ LỚP
+             ================================================= -->
+
+        <section class="card">
+
+          <div class="stage">
+
+            <img
+              src="/classroom.png"
+              alt="Sơ đồ lớp học"
+            >
+
+            <div
+              class="classTitle"
+              id="classTitle"
+            ></div>
+
+            <div
+              class="yearTitle"
+              id="yearTitle"
+            ></div>
+
+            <div
+              class="movingTeamLabels"
+              id="teamLabels"
+            ></div>
+
+            <div
+              class="seatLayer"
+              id="seatLayer"
+            ></div>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =====================================================
+     MODAL CHỈNH SỬA GHẾ
+     ===================================================== -->
+
+<div
+  class="modalBack"
+  id="seatModal"
+>
+
+  <div class="modal">
+
+    <h2>Chỉnh sửa chỗ ngồi</h2>
+
+    <p id="seatInfo"></p>
+
+    <input
+      id="seatStudentName"
+      class="input full"
+      maxlength="80"
+      placeholder="Họ và tên học sinh"
+    >
+
+    <select
+      id="seatRole"
+      class="select full"
+      style="margin-top:10px"
+    >
+      <option value="">
+        Không có chức vụ
+      </option>
+    </select>
+
+    <div class="actions">
+
+      <button
+        id="closeSeatModal"
+        class="btn gray"
+        type="button"
+      >
+        Hủy
+      </button>
+
+      <button
+        id="saveSeatBtn"
+        class="btn"
+        type="button"
+      >
+        Lưu
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+'use strict';
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
+let teacherToken =
+  sessionStorage.getItem('seatmap_teacher_token') || '';
+
+let classes = [];
+
+let current = null;
+
+let currentSeat = null;
+
+
+/* =========================================================
+   DOM HELPER
+   ========================================================= */
+
+const $ = id =>
+  document.getElementById(id);
+
+
+/* =========================================================
+   ESCAPE HTML
+   ========================================================= */
+
+function esc(value) {
+
+  return String(value ?? '')
+    .replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    }[char]));
+
+}
+
+
+/* =========================================================
+   API
+   ========================================================= */
+
+async function api(
+  url,
+  options = {}
+) {
+
+  options.headers = {
+    ...(options.headers || {}),
+    ...(teacherToken
+      ? {
+          'x-teacher-token':
+            teacherToken
+        }
+      : {})
+  };
+
+  const response =
+    await fetch(url, options);
+
+  let data = {};
+
+  try {
+    data = await response.json();
+  } catch (_) {}
+
+  if (!response.ok) {
+
+    throw new Error(
+      data.error ||
+      `HTTP ${response.status}`
+    );
+
+  }
+
+  return data;
+
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+$('loginBtn').onclick =
+  loginTeacher;
+
+
+$('teacherPassword').addEventListener(
+  'keydown',
+  event => {
+
+    if (event.key === 'Enter') {
+      loginTeacher();
+    }
+
+  }
+);
+
+
+async function loginTeacher() {
+
+  const password =
+    $('teacherPassword').value;
+
+  if (!password) {
+
+    showLoginMessage(
+      'Vui lòng nhập mật khẩu.'
+    );
+
+    return;
+
+  }
+
+  try {
+
+    const data =
+      await fetch(
+        '/api/teacher/login',
+        {
+          method: 'POST',
+
+          headers: {
+            'Content-Type':
+              'application/json'
+          },
+
+          body: JSON.stringify({
+            password
+          })
+        }
+      );
+
+    const result =
+      await data.json();
+
+    if (!data.ok) {
+
+      throw new Error(
+        result.error ||
+        'Đăng nhập thất bại.'
+      );
+
+    }
+
+    teacherToken =
+      result.token;
+
+    sessionStorage.setItem(
+      'seatmap_teacher_token',
+      teacherToken
+    );
+
+    $('loginCard').style.display =
+      'none';
+
+    $('teacherApp').style.display =
+      'block';
+
+    await loadClasses();
+
+  } catch (error) {
+
+    showLoginMessage(
+      error.message
+    );
+
+  }
+
+}
+
+
+function showLoginMessage(message) {
+
+  const box =
+    $('loginMsg');
+
+  box.style.display =
+    'block';
+
+  box.innerHTML =
+    `<span class="error">${esc(message)}</span>`;
+
+}
+
+
+/* =========================================================
+   LOAD CLASSES
+   ========================================================= */
+
+async function loadClasses() {
+
+  try {
+
+    classes =
+      await api('/api/classes');
+
+    renderClassList();
+
+  } catch (error) {
+
+    $('teacherMsg').innerHTML =
+      `<span class="error">${esc(error.message)}</span>`;
+
+  }
+
+}
+
+
+function renderClassList() {
+
+  const box =
+    $('classList');
+
+  box.innerHTML = '';
+
+  if (!classes.length) {
+
+    box.innerHTML =
+      '<p class="muted">Chưa có lớp nào.</p>';
+
+    return;
+
+  }
+
+  for (const c of classes) {
+
+    const item =
+      document.createElement('div');
+
+    item.className =
+      'classItem' +
+      (
+        current &&
+        current.id === c.id
+          ? ' active'
+          : ''
+      );
+
+    item.innerHTML = `
+
+      <strong>
+        ${esc(c.className)}
+      </strong>
+
+      <div class="muted">
+        Năm học ${esc(c.schoolYear)}
+      </div>
+
+      <div class="muted">
+        Đã chọn: ${c.counts.chosen}
+        ·
+        Còn trống: ${c.counts.remaining}
+      </div>
+
+    `;
+
+    item.onclick = () =>
+      selectClass(c.id);
+
+    box.appendChild(item);
+
+  }
+
+}
+
+
+/* =========================================================
+   SELECT CLASS
+   ========================================================= */
+
+async function selectClass(classId) {
+
+  try {
+
+    const data =
+      await api(
+        '/api/classes/' +
+        encodeURIComponent(classId)
+      );
+
+    current = data;
+
+    $('classControl').style.display =
+      'block';
+
+    renderAll();
+
+    socket.emit(
+      'class:join',
+      classId
+    );
+
+  } catch (error) {
+
+    $('teacherMsg').innerHTML =
+      `<span class="error">${esc(error.message)}</span>`;
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER ALL
+   ========================================================= */
+
+function renderAll() {
+
+  if (!current) return;
+
+  renderClassList();
+
+  renderControls();
+
+  renderMap();
+
+}
+
+
+/* =========================================================
+   CONTROLS
+   ========================================================= */
+
+function renderControls() {
+
+  $('editClassName').value =
+    current.className;
+
+  $('editSchoolYear').value =
+    current.schoolYear;
+
+  $('mapTitle').textContent =
+    current.className.toUpperCase();
+
+  $('mapYear').textContent =
+    'Năm học ' +
+    current.schoolYear;
+
+  $('classTitle').textContent =
+    current.className.toUpperCase();
+
+  $('yearTitle').textContent =
+    'NĂM HỌC ' +
+    current.schoolYear;
+
+  $('chosen').textContent =
+    current.counts.chosen;
+
+  $('remaining').textContent =
+    current.counts.remaining;
+
+  $('studentUrl').value =
+    buildStudentUrl();
+
+  document
+    .querySelectorAll('.weekBtn')
+    .forEach(button => {
+
+      button.classList.toggle(
+        'active',
+        Number(button.dataset.week) ===
+        Number(current.currentWeek)
+      );
+
+    });
+
+  renderRoles();
+
+}
+
+
+/* =========================================================
+   STUDENT URL
+   ========================================================= */
+
+function buildStudentUrl() {
+
+  return (
+    location.origin +
+    '/student.html?classId=' +
+    encodeURIComponent(current.id)
+  );
+
+}
+
+
+/* =========================================================
+   UPDATE CLASS
+   ========================================================= */
+
+$('saveClassBtn').onclick =
+  async () => {
+
+    try {
+
+      const data =
+        await api(
+          '/api/teacher/classes/' +
+          encodeURIComponent(current.id),
+          {
+            method: 'PATCH',
+
+            headers: {
+              'Content-Type':
+                'application/json'
+            },
+
+            body: JSON.stringify({
+
+              className:
+                $('editClassName')
+                  .value
+                  .trim(),
+
+              schoolYear:
+                $('editSchoolYear')
+                  .value
+                  .trim()
+
+            })
+
+          }
+        );
+
+      current = data;
+
+      renderAll();
+
+      showTeacherMessage(
+        'Đã cập nhật thông tin lớp.'
+      );
+
+    } catch (error) {
+
+      showTeacherMessage(
+        error.message,
+        true
+      );
+
+    }
+
+  };
+
+
+/* =========================================================
+   CREATE CLASS
+   ========================================================= */
+
+$('createClassBtn').onclick =
+  async () => {
+
+    const className =
+      $('newClassName')
+        .value
+        .trim();
+
+    const schoolYear =
+      $('newSchoolYear')
+        .value
+        .trim();
+
+    if (!className || !schoolYear) {
+
+      alert(
+        'Vui lòng nhập tên lớp và năm học.'
+      );
+
+      return;
+
+    }
+
+    try {
+
+      const data =
+        await api(
+          '/api/teacher/classes',
+          {
+            method: 'POST',
+
+            headers: {
+              'Content-Type':
+                'application/json'
+            },
+
+            body: JSON.stringify({
+              className,
+              schoolYear
+            })
+
+          }
+        );
+
+      $('newClassName').value = '';
+      $('newSchoolYear').value = '';
+
+      await loadClasses();
+
+      await selectClass(data.id);
+
+    } catch (error) {
+
+      showTeacherMessage(
+        error.message,
+        true
+      );
+
+    }
+
+  };
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+$('resetBtn').onclick =
+  async () => {
+
+    if (!current) return;
+
+    const ok =
+      confirm(
+        `Bạn chắc chắn muốn xóa toàn bộ 48 chỗ của lớp ${current.className}?`
+      );
+
+    if (!ok) return;
+
+    try {
+
+      current =
+        await api(
+          '/api/teacher/classes/' +
+          encodeURIComponent(current.id) +
+          '/reset',
+          {
+            method: 'POST'
+          }
+        );
+
+      renderAll();
+
+      showTeacherMessage(
+        'Đã reset toàn bộ chỗ ngồi.'
+      );
+
+    } catch (error) {
+
+      showTeacherMessage(
+        error.message,
+        true
+      );
+
+    }
+
+  };
+
+
+/* =========================================================
+   DELETE CLASS
+   ========================================================= */
+
+$('deleteClassBtn').onclick =
+  async () => {
+
+    if (!current) return;
+
+    const name =
+      current.className;
+
+    const ok =
+      confirm(
+        `Xóa lớp ${name}?\n\nThao tác này không thể hoàn tác.`
+      );
+
+    if (!ok) return;
+
+    try {
+
+      await api(
+        '/api/teacher/classes/' +
+        encodeURIComponent(current.id),
+        {
+          method: 'DELETE'
+        }
+      );
+
+      current = null;
+
+      $('classControl').style.display =
+        'none';
+
+      clearMap();
+
+      await loadClasses();
+
+      showTeacherMessage(
+        `Đã xóa lớp ${name}.`
+      );
+
+    } catch (error) {
+
+      showTeacherMessage(
+        error.message,
+        true
+      );
+
+    }
+
+  };
+
+
+/* =========================================================
+   WEEK
+   ========================================================= */
+
+document
+  .querySelectorAll('.weekBtn')
+  .forEach(button => {
+
+    button.onclick =
+      async () => {
+
+        if (!current) return;
+
+        const week =
+          Number(button.dataset.week);
+
+        try {
+
+          current =
+            await api(
+              '/api/teacher/classes/' +
+              encodeURIComponent(current.id) +
+              '/week',
+              {
+                method: 'POST',
+
+                headers: {
+                  'Content-Type':
+                    'application/json'
+                },
+
+                body:
+                  JSON.stringify({ week })
+
+              }
+            );
+
+          renderAll();
+
+        } catch (error) {
+
+          showTeacherMessage(
+            error.message,
+            true
+          );
+
+        }
+
+      };
+
+  });
+
+
+$('nextWeekBtn').onclick =
+  async () => {
+
+    if (!current) return;
+
+    try {
+
+      current =
+        await api(
+          '/api/teacher/classes/' +
+          encodeURIComponent(current.id) +
+          '/week/next',
+          {
+            method: 'POST'
+          }
+        );
+
+      renderAll();
+
+    } catch (error) {
+
+      showTeacherMessage(
+        error.message,
+        true
+      );
+
+    }
+
+  };
+
+
+/* =========================================================
+   ROLES
+   ========================================================= */
+
+function renderRoles() {
+
+  const list =
+    $('roleList');
+
+  list.innerHTML = '';
+
+  for (const role of current.roles || []) {
+
+    const item =
+      document.createElement('div');
+
+    item.className =
+      'roleItem';
+
+    item.innerHTML = `
+
+      <span>
+        ${esc(role.name)}
+      </span>
+
+      <button
+        type="button"
+        class="btn danger mini"
+        data-role-id="${esc(role.id)}"
+      >
+        Xóa
+      </button>
+
+    `;
+
+    item
+      .querySelector('button')
+      .onclick =
+      () => deleteRole(role.id);
+
+    list.appendChild(item);
+
+  }
+
+  updateRoleSelect();
+
+}
+
+
+function updateRoleSelect() {
+
+  const select =
+    $('seatRole');
+
+  select.innerHTML = `
+    <option value="">
+      Không có chức vụ
+    </option>
+  `;
+
+  for (const role of current.roles || []) {
+
+    const option =
+      document.createElement('option');
+
+    option.value =
+      role.id;
+
+    option.textContent =
+      role.name;
+
+    select.appendChild(option);
+
+  }
+
+}
+
+
+$('addRoleBtn').onclick =
+  async () => {
+
+    const name =
+      $('roleName')
+        .value
+        .trim();
+
+    if (!name) return;
+
+    try {
+
+      current =
+        await api(
+          '/api/teacher/classes/' +
+          encodeURIComponent(current.id) +
+          '/roles',
+          {
+            method: 'POST',
+
+            headers: {
+              'Content-Type':
+                'application/json'
+            },
+
+            body:
+              JSON.stringify({ name })
+
+          }
+        );
+
+      $('roleName').value = '';
+
+      renderAll();
+
+    } catch (error) {
+
+      showTeacherMessage(
+        error.message,
+        true
+      );
+
+    }
+
+  };
+
+
+async function deleteRole(roleId) {
+
+  if (!confirm('Xóa chức vụ này?')) {
+    return;
+  }
+
+  try {
+
+    current =
+      await api(
+        '/api/teacher/classes/' +
+        encodeURIComponent(current.id) +
+        '/roles/' +
+        encodeURIComponent(roleId),
+        {
+          method: 'DELETE'
+        }
+      );
+
+    renderAll();
+
+  } catch (error) {
+
+    showTeacherMessage(
+      error.message,
+      true
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   SHARE
+   ========================================================= */
+
+$('copyUrlBtn').onclick =
+  async () => {
+
+    try {
+
+      await navigator.clipboard.writeText(
+        $('studentUrl').value
+      );
+
+      showTeacherMessage(
+        'Đã sao chép link học sinh.'
+      );
+
+    } catch (_) {
+
+      $('studentUrl').select();
+
+      document.execCommand('copy');
+
+    }
+
+  };
+
+
+$('openStudentBtn').onclick =
+  () => {
+
+    if (!current) return;
+
+    window.open(
+      buildStudentUrl(),
+      '_blank'
+    );
+
+  };
+
+
+/* =========================================================
+   SƠ ĐỒ 48 GHẾ
+   ========================================================= */
+
+const seatDefs = [];
+
+
+/*
+  Tọa độ dựa trên classroom.png
+  kích thước chuẩn 1536 × 1024.
+*/
+
+const teams = {
+
+  T1: [1095, 1280],
+
+  T2: [790, 1005],
+
+  T3: [495, 700],
+
+  T4: [210, 415]
+
+};
+
+
+const ys = [
+  242,
+  338,
+  433,
+  529,
+  625,
+  721
+];
+
+
+for (
+  const [team, [x1, x2]]
+  of Object.entries(teams)
+) {
+
+  const mid =
+    (x1 + x2) / 2;
+
+  for (
+    let b = 1;
+    b <= 6;
+    b++
+  ) {
+
+    const definitions = [
+
+      {
+        x: x1 + 10,
+        width:
+          (mid - x1) - 16,
+        position: 'T'
+      },
+
+      {
+        x: mid + 6,
+        width:
+          (x2 - mid) - 16,
+        position: 'P'
+      }
+
+    ];
+
+    for (
+      const d of definitions
+    ) {
+
+      seatDefs.push({
+
+        id:
+          `${team}-B${b}-${d.position}`,
+
+        team:
+          Number(team.substring(1)),
+
+        table:
+          b,
+
+        position:
+          d.position,
+
+        left:
+          d.x,
+
+        top:
+          ys[b - 1] + 5,
+
+        width:
+          d.width,
+
+        height:
+          61
+
+      });
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   TEAM ROTATION
+   ========================================================= */
+
+function targetTeam(
+  originalTeam,
+  week
+) {
+
+  return (
+    ((originalTeam - week + 4) % 4) + 1
+  );
+
+}
+
+
+/* =========================================================
+   RENDER MAP
+   ========================================================= */
+
+function renderMap() {
+
+  if (!current) {
+
+    clearMap();
+
+    return;
+
+  }
+
+  const layer =
+    $('seatLayer');
+
+  const labels =
+    $('teamLabels');
+
+  const stage =
+    document.querySelector('.stage');
+
+  /*
+    Xóa toàn bộ ghế cũ trước khi tạo lại.
+  */
+
+  layer.innerHTML = '';
+
+  labels.innerHTML = '';
+
+
+  /*
+    Tạo nhãn TỔ.
+  */
+
+  const centers = {
+
+    1: (1095 + 1280) / 2,
+
+    2: (790 + 1005) / 2,
+
+    3: (495 + 700) / 2,
+
+    4: (210 + 415) / 2
+
+  };
+
+
+  for (
+    let originalTeam = 1;
+    originalTeam <= 4;
+    originalTeam++
+  ) {
+
+    const destination =
+      targetTeam(
+        originalTeam,
+        current.currentWeek
+      );
+
+    const label =
+      document.createElement('div');
+
+    label.className =
+      'teamLabel';
+
+    label.style.left =
+      (
+        centers[destination] /
+        1536 *
+        100
+      ) + '%';
+
+    label.textContent =
+      'TỔ ' +
+      originalTeam;
+
+    labels.appendChild(label);
+
+  }
+
+
+  /*
+    =======================================================
+    TẠO ĐÚNG 48 VÙNG CLICK
+    =======================================================
+  */
+
+  for (const seat of seatDefs) {
+
+    const destination =
+      targetTeam(
+        seat.team,
+        current.currentWeek
+      );
+
+    const delta =
+      centers[destination] -
+      centers[seat.team];
+
+
+    const actualLeft =
+      seat.left + delta;
+
+
+    const student =
+      current.seats &&
+      current.seats[seat.id]
+        ? current.seats[seat.id]
+        : null;
+
+
+    const button =
+      document.createElement('button');
+
+
+    button.type =
+      'button';
+
+
+    button.className =
+      'seat ' +
+      (
+        student
+          ? 'occupied'
+          : 'available'
+      );
+
+
+    button.dataset.seatId =
+      seat.id;
+
+
+    /*
+      Tọa độ theo %
+      → không phụ thuộc kích thước màn hình.
+    */
+
+    button.style.left =
+      (
+        actualLeft /
+        1536 *
+        100
+      ) + '%';
+
+
+    button.style.top =
+      (
+        seat.top /
+        1024 *
+        100
+      ) + '%';
+
+
+    button.style.width =
+      (
+        seat.width /
+        1536 *
+        100
+      ) + '%';
+
+
+    button.style.height =
+      (
+        seat.height /
+        1024 *
+        100
+      ) + '%';
+
+
+    /*
+      Bắt buộc nhận click.
+    */
+
+    button.style.pointerEvents =
+      'auto';
+
+
+    /*
+      Nội dung.
+    */
+
+    if (student) {
+
+      const span =
+        document.createElement('span');
+
+      span.innerHTML = `
+
+        <b>
+          ${esc(
+            student.displayName ||
+            student.fullName
+          )}
+        </b>
+
+        ${
+          student.roleName
+            ? `<small>${esc(student.roleName)}</small>`
+            : ''
+        }
+
+      `;
+
+      span.style.pointerEvents =
+        'none';
+
+      button.appendChild(span);
+
+      button.title =
+        student.fullName;
+
+    } else {
+
+      /*
+        QUAN TRỌNG:
+        Chữ CHỌN CHỖ được tạo bằng CSS.
+      */
+
+      button.title =
+        `CHỌN CHỖ — ${seat.id}`;
+
+    }
+
+
+    layer.appendChild(button);
+
+  }
+
+
+  /*
+    Kiểm tra số lượng ghế.
+  */
+
+  console.log(
+    'SEATMAP:',
+    layer.children.length,
+    'vùng ghế đã được tạo.'
+  );
+
+
+  /*
+    Click ghế.
+  */
+
+  layer.onclick =
+    event => {
+
+      const button =
+        event.target.closest('.seat');
+
+      if (!button) return;
+
+      const seatId =
+        button.dataset.seatId;
+
+      const seat =
+        seatDefs.find(
+          s => s.id === seatId
+        );
+
+      if (!seat) return;
+
+
+      if (
+        current.seats &&
+        current.seats[seatId]
+      ) {
+
+        openSeatEditor(
+          seat
+        );
+
+        return;
+
+      }
+
+
+      /*
+        Ghế trống.
+      */
+
+      openSeatEditor(
+        seat
+      );
+
+    };
+
+}
+
+
+/* =========================================================
+   OPEN SEAT EDITOR
+   ========================================================= */
+
+function openSeatEditor(seat) {
+
+  currentSeat =
+    seat;
+
+  const student =
+    current.seats &&
+    current.seats[seat.id]
+      ? current.seats[seat.id]
+      : null;
+
+
+  $('seatInfo').textContent =
+    `Tổ ${seat.team} · Bàn ${seat.table} · Ghế ${
+      seat.position === 'T'
+        ? 'trái'
+        : 'phải'
+    }`;
+
+
+  $('seatStudentName').value =
+    student
+      ? student.fullName || ''
+      : '';
+
+
+  updateRoleSelect();
+
+
+  $('seatRole').value =
+    student &&
+    student.roleId
+      ? student.roleId
+      : '';
+
+
+  $('seatModal')
+    .classList
+    .add('show');
+
+}
+
+
+/* =========================================================
+   CLOSE MODAL
+   ========================================================= */
+
+$('closeSeatModal').onclick =
+  () => {
+
+    $('seatModal')
+      .classList
+      .remove('show');
+
+    currentSeat =
+      null;
+
+  };
+
+
+/* =========================================================
+   SAVE SEAT
+   ========================================================= */
+
+$('saveSeatBtn').onclick =
+  async () => {
+
+    if (!current || !currentSeat) {
+      return;
+    }
+
+
+    const fullName =
+      $('seatStudentName')
+        .value
+        .trim();
+
+
+    const roleId =
+      $('seatRole').value;
+
+
+    /*
+      Nếu để trống tên:
+      xóa học sinh khỏi ghế.
+    */
+
+    try {
+
+      if (!fullName) {
+
+        if (
+          current.seats &&
+          current.seats[currentSeat.id]
+        ) {
+
+          current =
+            await api(
+              '/api/teacher/classes/' +
+              encodeURIComponent(current.id) +
+              '/seats/' +
+              encodeURIComponent(currentSeat.id),
+              {
+                method: 'DELETE'
+              }
+            );
+
+        }
+
+      } else {
+
+        current =
+          await api(
+            '/api/teacher/classes/' +
+            encodeURIComponent(current.id) +
+            '/seats/' +
+            encodeURIComponent(currentSeat.id),
+            {
+              method: 'PATCH',
+
+              headers: {
+                'Content-Type':
+                  'application/json'
+              },
+
+              body:
+                JSON.stringify({
+
+                  fullName,
+
+                  roleId
+
+                })
+
+            }
+          );
+
+      }
+
+
+      $('seatModal')
+        .classList
+        .remove('show');
+
+
+      currentSeat =
+        null;
+
+
+      renderAll();
+
+
+    } catch (error) {
+
+      alert(
+        error.message
+      );
+
+    }
+
+  };
+
+
+/* =========================================================
+   CLEAR MAP
+   ========================================================= */
+
+function clearMap() {
+
+  $('seatLayer').innerHTML =
+    '';
+
+  $('teamLabels').innerHTML =
+    '';
+
+  $('classTitle').textContent =
+    '';
+
+  $('yearTitle').textContent =
+    '';
+
+  $('chosen').textContent =
+    '0';
+
+  $('remaining').textContent =
+    '48';
+
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+function showTeacherMessage(
+  message,
+  isError = false
+) {
+
+  $('teacherMsg').innerHTML =
+    `<span class="${
+      isError
+        ? 'error'
+        : 'ok'
+    }">${esc(message)}</span>`;
+
+}
+
+
+/* =========================================================
+   SOCKET.IO
+   ========================================================= */
+
+const socket =
+  io();
+
+
+socket.on(
+  'class:update',
+  updatedClass => {
+
+    if (
+      current &&
+      updatedClass.id === current.id
+    ) {
+
+      current =
+        updatedClass;
+
+      renderAll();
+
+    }
+
+  }
+);
+
+
+socket.on(
+  'class:deleted',
+  () => {
+
+    if (!current) return;
+
+    const deletedId =
+      current.id;
+
+    current =
+      null;
+
+    $('classControl')
+      .style
+      .display =
+      'none';
+
+    clearMap();
+
+    loadClasses();
+
+    showTeacherMessage(
+      'Lớp đã được xóa.'
+    );
+
+  }
+);
+
+
+/* =========================================================
+   RESIZE
+   ========================================================= */
+
+window.addEventListener(
+  'resize',
+  () => {
+
+    if (current) {
+      renderMap();
+    }
+
+  }
+);
+
+
+/* =========================================================
+   AUTO LOGIN
+   ========================================================= */
+
+async function boot() {
+
+  if (!teacherToken) {
+    return;
+  }
+
+  try {
+
+    $('loginCard')
+      .style
+      .display =
+      'none';
+
+    $('teacherApp')
+      .style
+      .display =
+      'block';
+
+    await loadClasses();
+
+  } catch (_) {
+
+    sessionStorage.removeItem(
+      'seatmap_teacher_token'
+    );
+
+    teacherToken = '';
+
+    $('loginCard')
+      .style
+      .display =
+      'block';
+
+    $('teacherApp')
+      .style
+      .display =
+      'none';
+
+  }
+
+}
+
+
+boot();
+
+</script>
+
+</body>
+</html>

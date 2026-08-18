@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>SeatMap V5 — Sơ đồ chỗ ngồi</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background:
+        radial-gradient(
+          circle at top left,
+          #245b88 0%,
+          #10243a 45%,
+          #08131f 100%
+        );
+
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .container {
+      width: min(760px, 100%);
+      text-align: center;
+    }
+
+    /* =========================
+       LOGO / TITLE
+       ========================= */
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 20px;
+
+      border-radius: 24px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.25);
+
+      font-size: 42px;
+    }
+
+    h1 {
+      margin: 0;
+
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin: 12px 0 35px;
+
+      color: #d8e7f4;
+
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.5;
+    }
+
+    /* =========================
+       BUTTON AREA
+       ========================= */
+
+    .buttons {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 18px;
+
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .mainButton {
+      min-height: 150px;
+
+      border: 0;
+      border-radius: 20px;
+
+      text-decoration: none;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 25px;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+
+      color: #ffffff;
+    }
+
+    .mainButton:hover {
+      transform: translateY(-5px);
+    }
+
+    .mainButton:active {
+      transform: translateY(-1px);
+    }
+
+    .teacher {
+      background:
+        linear-gradient(
+          135deg,
+          #1677d2,
+          #0b4f91
+        );
+
+      box-shadow:
+        0 15px 35px rgba(0, 90, 180, 0.3);
+    }
+
+    .student {
+      background:
+        linear-gradient(
+          135deg,
+          #159957,
+          #087f5b
+        );
+
+      box-shadow:
+        0 15px 35px rgba(0, 130, 80, 0.3);
+    }
+
+    .icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .buttonTitle {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .buttonSub {
+      margin-top: 7px;
+
+      font-size: 13px;
+
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* =========================
+       FOOTER
+       ========================= */
+
+    .footer {
+      margin-top: 35px;
+
+      color: #9fb3c5;
+
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       MOBILE
+       ========================= */
+
+    @media (max-width: 650px) {
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .mainButton {
+        min-height: 125px;
+      }
+
+      .logo {
+        width: 75px;
+        height: 75px;
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- LOGO -->
+    <div class="logo">
+      🪑
+    </div>
+
+    <!-- TITLE -->
+    <h1>SeatMap V5</h1>
+
+    <p class="subtitle">
+      Hệ thống sơ đồ chỗ ngồi lớp học<br>
+      <strong>48 ghế · Realtime · Supabase</strong>
+    </p>
+
+    <!-- TWO MAIN OPTIONS -->
+    <div class="buttons">
+
+      <!-- TEACHER -->
+      <a
+        class="mainButton teacher"
+        href="/teacher.html"
+      >
+        <div class="icon">👨‍🏫</div>
+
+        <div class="buttonTitle">
+          GVCN / Giáo viên
+        </div>
+
+        <div class="buttonSub">
+          Quản lý lớp · sơ đồ · học sinh · tuần
+        </div>
+      </a>
+
+      <!-- STUDENT -->
+      <a
+        class="mainButton student"
+        href="/student.html"
+      >
+        <div class="icon">🎓</div>
+
+        <div class="buttonTitle">
+          Học sinh
+        </div>
+
+        <div class="buttonSub">
+          Xem sơ đồ và chọn chỗ ngồi
+        </div>
+      </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      SEATMAP V5<br>
+      Hệ thống quản lý chỗ ngồi lớp học
+    </div>
+
+  </main>
+
+</body>
+</html>

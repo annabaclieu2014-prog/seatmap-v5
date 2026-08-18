@@ -1,0 +1,2135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Chọn chỗ ngồi — SeatMap</title>
+
+  <link rel="stylesheet" href="/app.css">
+
+  <style>
+    /* =====================================================
+       STUDENT PAGE — KHÓA LAYOUT VÙNG CLICK
+       ===================================================== */
+
+    .seatmap-card {
+      padding: 10px;
+    }
+
+    .seat-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1536px;
+      margin: 0 auto;
+      line-height: 0;
+      overflow: hidden;
+      background: #dfe5ea;
+      border-radius: 12px;
+      user-select: none;
+    }
+
+    .seat-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* =====================================================
+       LAYER CHỨA 48 GHẾ
+       ===================================================== */
+
+    #seatLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       GHẾ
+       ===================================================== */
+
+    .student-seat {
+      position: absolute;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0;
+
+      border: 2px solid rgba(0, 150, 80, .9);
+      border-radius: 7px;
+
+      background: rgba(80, 220, 120, .18);
+
+      cursor: pointer;
+
+      pointer-events: auto;
+
+      touch-action: manipulation;
+
+      overflow: hidden;
+
+      line-height: normal;
+
+      transition:
+        background .12s ease,
+        border-color .12s ease,
+        transform .12s ease;
+    }
+
+    /* =====================================================
+       GHẾ TRỐNG
+       ===================================================== */
+
+    .student-seat.available:hover {
+      background: rgba(0, 170, 80, .30);
+      border-color: #008f45;
+    }
+
+    .student-seat.available:active {
+      transform: scale(.97);
+      background: rgba(0, 170, 80, .45);
+    }
+
+    /* =====================================================
+       CHỮ CHỌN CHỖ
+       ===================================================== */
+
+    .choose-label {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 3px 6px;
+
+      border-radius: 5px;
+
+      background: rgba(255,255,255,.94);
+
+      color: #08752d;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      font-size: clamp(7px, .65vw, 12px);
+
+      font-weight: 900;
+
+      line-height: 1.1;
+
+      white-space: nowrap;
+
+      pointer-events: none;
+
+      box-shadow: 0 1px 4px rgba(0,0,0,.18);
+    }
+
+    /* =====================================================
+       GHẾ ĐÃ CHỌN
+       ===================================================== */
+
+    .student-seat.occupied {
+      border-color: rgba(20, 105, 205, .9);
+      background: rgba(20, 105, 205, .22);
+
+      cursor: not-allowed;
+    }
+
+    .occupied-label {
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+      justify-content: center;
+
+      max-width: 94%;
+
+      padding: 3px 6px;
+
+      border-radius: 5px;
+
+      background: rgba(0, 75, 155, .92);
+
+      color: #fff;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      line-height: 1.1;
+
+      pointer-events: none;
+
+      overflow: hidden;
+    }
+
+    .occupied-label b {
+      font-size: clamp(8px, .75vw, 14px);
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+      max-width: 100%;
+    }
+
+    .occupied-label small {
+      margin-top: 2px;
+
+      color: #ffe39b;
+
+      font-size: clamp(6px, .52vw, 10px);
+
+      font-weight: 700;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+      max-width: 100%;
+    }
+
+    /* =====================================================
+       TÊN LỚP TRÊN ẢNH
+       ===================================================== */
+
+    .student-class-title {
+      position: absolute;
+
+      left: 50%;
+      top: 7%;
+
+      transform: translateX(-50%);
+
+      z-index: 110;
+
+      color: #fff;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      font-size: clamp(18px, 2vw, 34px);
+
+      font-weight: 900;
+
+      line-height: 1;
+
+      white-space: nowrap;
+
+      text-shadow:
+        0 2px 5px #000,
+        0 0 8px rgba(0,0,0,.7);
+
+      pointer-events: none;
+    }
+
+    .student-year-title {
+      position: absolute;
+
+      left: 50%;
+      top: 11.5%;
+
+      transform: translateX(-50%);
+
+      z-index: 110;
+
+      color: #ffe39b;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      font-size: clamp(10px, 1vw, 17px);
+
+      font-weight: 800;
+
+      line-height: 1;
+
+      white-space: nowrap;
+
+      text-shadow: 0 2px 5px #000;
+
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       NHÃN TỔ
+       ===================================================== */
+
+    #teamLabels {
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 105;
+
+      pointer-events: none;
+    }
+
+    .student-team-label {
+      position: absolute;
+
+      transform: translateX(-50%);
+
+      color: #ffe39b;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      font-size: clamp(11px, 1.1vw, 20px);
+
+      font-weight: 900;
+
+      line-height: 1;
+
+      white-space: nowrap;
+
+      text-shadow: 0 2px 5px #000;
+
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       THỐNG KÊ
+       ===================================================== */
+
+    .student-info-bar {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 12px;
+
+      flex-wrap: wrap;
+
+      margin-bottom: 12px;
+    }
+
+    .student-status {
+      padding: 9px 12px;
+
+      border-radius: 9px;
+
+      background: #f3f6f8;
+
+      font-size: 14px;
+    }
+
+    .student-status.ok {
+      background: #eaf7ee;
+
+      color: #146b2f;
+    }
+
+    .student-status.warning {
+      background: #fff6dd;
+
+      color: #815d00;
+    }
+
+    /* =====================================================
+       MODAL
+       ===================================================== */
+
+    #studentModal {
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 9999;
+
+      display: none;
+
+      place-items: center;
+
+      padding: 20px;
+
+      background: rgba(0,0,0,.65);
+    }
+
+    #studentModal.show {
+      display: grid;
+    }
+
+    .student-modal-box {
+      width: min(520px, 100%);
+
+      padding: 22px;
+
+      background: #fff;
+
+      color: #17202a;
+
+      border-radius: 15px;
+
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .student-modal-box h2 {
+      margin: 0 0 8px;
+
+      font-size: 23px;
+    }
+
+    .student-modal-box p {
+      margin: 0 0 14px;
+
+      color: #596674;
+    }
+
+    .student-name-input {
+      width: 100%;
+
+      padding: 13px;
+
+      border: 1px solid #c9d3dd;
+
+      border-radius: 9px;
+
+      font-size: 17px;
+
+      outline: none;
+    }
+
+    .student-name-input:focus {
+      border-color: #1778d2;
+
+      box-shadow: 0 0 0 3px rgba(23,120,210,.12);
+    }
+
+    .student-actions {
+      display: flex;
+
+      justify-content: flex-end;
+
+      gap: 8px;
+
+      margin-top: 15px;
+    }
+
+    .student-action-btn {
+      border: 0;
+
+      border-radius: 9px;
+
+      padding: 11px 15px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    .student-action-cancel {
+      background: #e8edf2;
+
+      color: #27313b;
+    }
+
+    .student-action-confirm {
+      background: #1778d2;
+
+      color: #fff;
+    }
+
+    /* =====================================================
+       MOBILE
+       ===================================================== */
+
+    @media(max-width:700px) {
+
+      .student-info-bar {
+        align-items: flex-start;
+
+        flex-direction: column;
+      }
+
+      .student-seat {
+        border-width: 1px;
+      }
+
+      .choose-label {
+        font-size: 7px;
+
+        padding: 2px 3px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="top">
+
+  <div>
+    <h1 id="headerTitle">
+      CHỌN CHỖ NGỒI
+    </h1>
+
+    <small id="headerSub">
+      Đang tải lớp...
+    </small>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat statLight">
+      <span>Đã chọn</span>
+      <b id="chosen">0</b>
+    </div>
+
+    <div class="stat statLight">
+      <span>Còn trống</span>
+      <b id="remaining">48</b>
+    </div>
+
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+  <!-- ===================================================
+       CHỌN LỚP
+       =================================================== -->
+
+  <section
+    id="classPicker"
+    class="card"
+    style="display:none"
+  >
+
+    <h2>Chọn lớp</h2>
+
+    <p>
+      Vui lòng chọn lớp của bạn.
+    </p>
+
+    <div id="classList"></div>
+
+  </section>
+
+
+  <!-- ===================================================
+       THÔNG TIN
+       =================================================== -->
+
+  <section
+    id="studentContent"
+    class="card"
+    style="display:none"
+  >
+
+    <div class="student-info-bar">
+
+      <div>
+
+        <strong
+          id="weekLabel"
+          style="font-size:22px"
+        >
+          TUẦN 1
+        </strong>
+
+        <div
+          id="weekHint"
+          class="muted"
+          style="margin-top:4px"
+        >
+          Đang tải...
+        </div>
+
+      </div>
+
+      <span class="live">
+        ● REALTIME
+      </span>
+
+    </div>
+
+
+    <div
+      id="studentStatus"
+      class="student-status"
+    >
+      Đang tải sơ đồ...
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       SƠ ĐỒ LỚP
+       =================================================== -->
+
+  <section
+    id="mapCard"
+    class="card seatmap-card"
+    style="display:none"
+  >
+
+    <div class="seat-stage">
+
+      <!-- ẢNH NỀN -->
+      <img
+        src="/classroom.png"
+        id="classroomImage"
+        alt="Sơ đồ lớp học"
+        draggable="false"
+      >
+
+      <!-- TÊN LỚP -->
+      <div
+        id="classTitle"
+        class="student-class-title"
+      ></div>
+
+      <div
+        id="yearTitle"
+        class="student-year-title"
+      ></div>
+
+
+      <!-- NHÃN TỔ -->
+      <div id="teamLabels"></div>
+
+
+      <!-- =================================================
+           48 GHẾ SẼ ĐƯỢC JAVASCRIPT TẠO Ở ĐÂY
+           ================================================= -->
+
+      <div
+        id="seatLayer"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       THÔNG BÁO
+       =================================================== -->
+
+  <section
+    id="messageCard"
+    class="card"
+    style="display:none"
+  >
+
+    <div
+      id="msg"
+      class="msg"
+    ></div>
+
+  </section>
+
+</main>
+
+
+<!-- =====================================================
+     MODAL CHỌN GHẾ
+     ===================================================== -->
+
+<div id="studentModal">
+
+  <div class="student-modal-box">
+
+    <h2>
+      Chọn chỗ ngồi
+    </h2>
+
+    <p id="seatInfo">
+      Tổ 1 · Bàn 1 · Ghế trái
+    </p>
+
+    <input
+      id="studentName"
+      class="student-name-input"
+      maxlength="80"
+      autocomplete="name"
+      placeholder="Nhập họ và tên học sinh"
+    >
+
+    <div class="student-actions">
+
+      <button
+        id="cancelSeat"
+        class="student-action-btn student-action-cancel"
+        type="button"
+      >
+        Hủy
+      </button>
+
+      <button
+        id="confirmSeat"
+        class="student-action-btn student-action-confirm"
+        type="button"
+      >
+        Xác nhận chỗ ngồi
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+/* =========================================================
+   SEATMAP — STUDENT ENGINE
+   ========================================================= */
+
+
+/* =========================================================
+   URL
+   ========================================================= */
+
+const params =
+  new URLSearchParams(location.search);
+
+const classId =
+  params.get('classId');
+
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
+let current = null;
+
+let currentSeat = null;
+
+
+/* =========================================================
+   DEVICE TOKEN
+   ========================================================= */
+
+const deviceKey =
+  'seatmap_client_token_' +
+  (classId || 'no-class');
+
+
+let clientToken =
+  localStorage.getItem(deviceKey);
+
+
+if (!clientToken) {
+
+  clientToken =
+    crypto.randomUUID
+      ? crypto.randomUUID()
+      : (
+          Math.random()
+            .toString(36)
+            .slice(2) +
+          Date.now()
+        );
+
+  localStorage.setItem(
+    deviceKey,
+    clientToken
+  );
+}
+
+
+/* =========================================================
+   DOM HELPER
+   ========================================================= */
+
+const $ = id =>
+  document.getElementById(id);
+
+
+/* =========================================================
+   ESCAPE HTML
+   ========================================================= */
+
+function esc(value) {
+
+  return String(value ?? '')
+    .replace(/[&<>"']/g, char => {
+
+      return {
+
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+
+      }[char];
+
+    });
+
+}
+
+
+/* =========================================================
+   48 GHẾ
+   =========================================================
+
+   ẢNH GỐC:
+   1536 × 1024
+
+   4 tổ
+
+   Mỗi tổ:
+   6 bàn
+
+   Mỗi bàn:
+   trái + phải
+
+   Tổng:
+   4 × 6 × 2 = 48
+   ========================================================= */
+
+
+/*
+   Tọa độ vùng các tổ trên ảnh.
+*/
+
+const teams = {
+
+  T1: [1095, 1280],
+
+  T2: [790, 1005],
+
+  T3: [495, 700],
+
+  T4: [210, 415]
+
+};
+
+
+/*
+   Tọa độ Y của 6 bàn.
+*/
+
+const ys = [
+
+  242,
+  338,
+  433,
+  529,
+  625,
+  721
+
+];
+
+
+/*
+   Tâm của từng tổ.
+*/
+
+const teamCenters = {
+
+  1: (1095 + 1280) / 2,
+
+  2: (790 + 1005) / 2,
+
+  3: (495 + 700) / 2,
+
+  4: (210 + 415) / 2
+
+};
+
+
+/*
+   Tạo 48 ghế.
+*/
+
+const seatDefs = [];
+
+
+for (
+  const [teamName, range]
+  of Object.entries(teams)
+) {
+
+  const teamNumber =
+    Number(teamName.substring(1));
+
+  const x1 = range[0];
+
+  const x2 = range[1];
+
+  const mid =
+    (x1 + x2) / 2;
+
+
+  for (
+    let table = 1;
+    table <= 6;
+    table++
+  ) {
+
+    /*
+       GHẾ TRÁI
+    */
+
+    seatDefs.push({
+
+      id:
+        `T${teamNumber}-B${table}-T`,
+
+      team:
+        teamNumber,
+
+      table,
+
+      position:
+        'T',
+
+      left:
+        x1 + 10,
+
+      top:
+        ys[table - 1] + 5,
+
+      width:
+        (mid - x1) - 16,
+
+      height:
+        61
+
+    });
+
+
+    /*
+       GHẾ PHẢI
+    */
+
+    seatDefs.push({
+
+      id:
+        `T${teamNumber}-B${table}-P`,
+
+      team:
+        teamNumber,
+
+      table,
+
+      position:
+        'P',
+
+      left:
+        mid + 6,
+
+      top:
+        ys[table - 1] + 5,
+
+      width:
+        (x2 - mid) - 16,
+
+      height:
+        61
+
+    });
+
+  }
+
+}
+
+
+/* =========================================================
+   KIỂM TRA
+   ========================================================= */
+
+console.log(
+  'SEATMAP:',
+  'Đã tạo',
+  seatDefs.length,
+  'vùng ghế'
+);
+
+
+if (seatDefs.length !== 48) {
+
+  console.error(
+    'LỖI: Không đủ 48 ghế!'
+  );
+
+}
+
+
+/* =========================================================
+   XOAY TỔ THEO TUẦN
+   ========================================================= */
+
+function targetTeam(
+  originalTeam,
+  week
+) {
+
+  return (
+    (
+      originalTeam -
+      week +
+      4
+    ) % 4
+  ) + 1;
+
+}
+
+
+/* =========================================================
+   KIỂM TRA THIẾT BỊ ĐÃ CHỌN
+   ========================================================= */
+
+function hasChosen() {
+
+  if (!current) {
+    return false;
+  }
+
+  return Object.values(
+    current.seats || {}
+  ).some(
+    seat =>
+      seat &&
+      seat.clientToken === clientToken
+  );
+
+}
+
+
+/* =========================================================
+   LOAD CLASS
+   ========================================================= */
+
+async function loadClass() {
+
+  /*
+     Không có classId
+     → cho chọn lớp.
+  */
+
+  if (!classId) {
+
+    $('classPicker').style.display =
+      'block';
+
+    $('headerTitle').textContent =
+      'CHỌN LỚP';
+
+    $('headerSub').textContent =
+      'Vui lòng chọn lớp để xem sơ đồ.';
+
+
+    try {
+
+      const response =
+        await fetch('/api/classes');
+
+
+      const classes =
+        await response.json();
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          classes.error ||
+          'Không tải được danh sách lớp.'
+        );
+
+      }
+
+
+      const box =
+        $('classList');
+
+
+      box.innerHTML = '';
+
+
+      if (!classes.length) {
+
+        box.innerHTML =
+          '<p class="muted">' +
+          'Hiện chưa có lớp nào.' +
+          '</p>';
+
+        return;
+
+      }
+
+
+      classes.forEach(c => {
+
+        const button =
+          document.createElement(
+            'button'
+          );
+
+
+        button.type = 'button';
+
+        button.className =
+          'btn';
+
+
+        button.style.display =
+          'block';
+
+        button.style.width =
+          '100%';
+
+        button.style.margin =
+          '8px 0';
+
+        button.style.textAlign =
+          'left';
+
+
+        button.innerHTML =
+
+          `<b>${esc(c.className)}</b>` +
+
+          `<br>` +
+
+          `<small>Năm học ${esc(c.schoolYear)}</small>` +
+
+          `<br>` +
+
+          `<small>` +
+
+          `Đã chọn: ${c.counts.chosen}` +
+
+          ` · ` +
+
+          `Còn trống: ${c.counts.remaining}` +
+
+          `</small>`;
+
+
+        button.onclick = () => {
+
+          location.href =
+            '/student.html?classId=' +
+            encodeURIComponent(c.id);
+
+        };
+
+
+        box.appendChild(button);
+
+      });
+
+
+    } catch (error) {
+
+      $('classList').innerHTML =
+        '<span class="error">' +
+        esc(error.message) +
+        '</span>';
+
+    }
+
+    return;
+
+  }
+
+
+  /*
+     Có classId
+     → hiển thị giao diện.
+  */
+
+  try {
+
+    const response =
+      await fetch(
+        '/api/classes/' +
+        encodeURIComponent(classId)
+      );
+
+
+    const data =
+      await response.json();
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.error ||
+        'Không tải được lớp.'
+      );
+
+    }
+
+
+    current = data;
+
+
+    showStudentPage();
+
+    render();
+
+  } catch (error) {
+
+    $('messageCard').style.display =
+      'block';
+
+    $('msg').innerHTML =
+      '<span class="error">' +
+      esc(error.message) +
+      '</span>';
+
+  }
+
+}
+
+
+/* =========================================================
+   HIỂN THỊ TRANG HỌC SINH
+   ========================================================= */
+
+function showStudentPage() {
+
+  $('studentContent')
+    .style.display = 'block';
+
+  $('mapCard')
+    .style.display = 'block';
+
+  $('messageCard')
+    .style.display = 'block';
+
+}
+
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+
+function render() {
+
+  if (!current) {
+    return;
+  }
+
+
+  const locked =
+    hasChosen();
+
+
+  /*
+     HEADER
+  */
+
+  $('headerTitle').textContent =
+    'CHỌN CHỖ — ' +
+    current.className;
+
+
+  $('headerSub').textContent =
+    'Năm học ' +
+    current.schoolYear;
+
+
+  /*
+     THỐNG KÊ
+  */
+
+  $('chosen').textContent =
+    current.counts?.chosen ?? 0;
+
+
+  $('remaining').textContent =
+    current.counts?.remaining ?? 48;
+
+
+  /*
+     TUẦN
+  */
+
+  $('weekLabel').textContent =
+    'TUẦN ' +
+    current.currentWeek;
+
+
+  if (
+    Number(current.currentWeek) === 1
+  ) {
+
+    $('weekHint').textContent =
+      'Tuần 1 — vị trí gốc.';
+
+  } else {
+
+    $('weekHint').textContent =
+      `Tuần ${current.currentWeek} — giáo viên đã chuyển toàn bộ khối tổ.`;
+
+  }
+
+
+  /*
+     TÊN TRÊN ẢNH
+  */
+
+  $('classTitle').textContent =
+    String(
+      current.className || ''
+    ).toUpperCase();
+
+
+  $('yearTitle').textContent =
+    'NĂM HỌC ' +
+    current.schoolYear;
+
+
+  /*
+     TRẠNG THÁI
+  */
+
+  const status =
+    $('studentStatus');
+
+
+  if (locked) {
+
+    status.className =
+      'student-status ok';
+
+
+    status.textContent =
+      '🔒 Bạn đã chọn chỗ. Thiết bị này không thể chọn thêm ghế.';
+
+  }
+
+  else if (
+    Number(current.currentWeek) !== 1
+  ) {
+
+    status.className =
+      'student-status warning';
+
+
+    status.textContent =
+      '👁️ Hiện tại chỉ xem sơ đồ. Học sinh chỉ được chọn chỗ ở Tuần 1.';
+
+  }
+
+  else {
+
+    status.className =
+      'student-status';
+
+
+    status.innerHTML =
+      '🟢 <b>CHỌN CHỖ</b> — ' +
+      'Click trực tiếp vào vùng ghế màu xanh để đăng ký.';
+
+  }
+
+
+  /*
+     VẼ NHÃN TỔ
+  */
+
+  renderTeamLabels();
+
+
+  /*
+     VẼ 48 GHẾ
+  */
+
+  renderSeats();
+
+}
+
+
+/* =========================================================
+   NHÃN TỔ
+   ========================================================= */
+
+function renderTeamLabels() {
+
+  const box =
+    $('teamLabels');
+
+
+  box.innerHTML = '';
+
+
+  for (
+    let originalTeam = 1;
+    originalTeam <= 4;
+    originalTeam++
+  ) {
+
+    const destination =
+      targetTeam(
+        originalTeam,
+        current.currentWeek
+      );
+
+
+    const label =
+      document.createElement('div');
+
+
+    label.className =
+      'student-team-label';
+
+
+    label.style.left =
+      (
+        teamCenters[destination] /
+        1536 *
+        100
+      ) + '%';
+
+
+    label.style.top =
+      '19%';
+
+
+    label.textContent =
+      'TỔ ' +
+      originalTeam;
+
+
+    box.appendChild(label);
+
+  }
+
+}
+
+
+/* =========================================================
+   VẼ 48 GHẾ
+   ========================================================= */
+
+function renderSeats() {
+
+  const layer =
+    $('seatLayer');
+
+
+  layer.innerHTML = '';
+
+
+  /*
+     Xóa các event cũ
+     bằng cách tạo layer nội dung mới.
+  */
+
+  let renderedCount = 0;
+
+
+  for (
+    const seat of seatDefs
+  ) {
+
+    const destination =
+      targetTeam(
+        seat.team,
+        current.currentWeek
+      );
+
+
+    /*
+       Khoảng dịch chuyển
+       khi đổi vị trí tổ.
+    */
+
+    const delta =
+      teamCenters[destination] -
+      teamCenters[seat.team];
+
+
+    const left =
+      seat.left + delta;
+
+
+    const top =
+      seat.top;
+
+
+    const width =
+      seat.width;
+
+
+    const height =
+      seat.height;
+
+
+    /*
+       Tìm dữ liệu ghế.
+    */
+
+    const occupiedSeat =
+      current.seats &&
+      current.seats[seat.id]
+        ? current.seats[seat.id]
+        : null;
+
+
+    /*
+       Tạo BUTTON.
+    */
+
+    const button =
+      document.createElement('button');
+
+
+    button.type =
+      'button';
+
+
+    button.className =
+      occupiedSeat
+        ? 'student-seat occupied'
+        : 'student-seat available';
+
+
+    button.dataset.seatId =
+      seat.id;
+
+
+    /*
+       QUAN TRỌNG:
+       tọa độ dùng %
+       theo ảnh 1536 × 1024.
+    */
+
+    button.style.left =
+      (
+        left /
+        1536 *
+        100
+      ) + '%';
+
+
+    button.style.top =
+      (
+        top /
+        1024 *
+        100
+      ) + '%';
+
+
+    button.style.width =
+      (
+        width /
+        1536 *
+        100
+      ) + '%';
+
+
+    button.style.height =
+      (
+        height /
+        1024 *
+        100
+      ) + '%';
+
+
+    /*
+       Ghế trống.
+    */
+
+    if (!occupiedSeat) {
+
+      const label =
+        document.createElement('span');
+
+
+      label.className =
+        'choose-label';
+
+
+      label.textContent =
+        '🟢 CHỌN CHỖ';
+
+
+      button.appendChild(label);
+
+
+      button.title =
+        `CHỌN CHỖ — ${seat.id}`;
+
+
+      /*
+         Click ghế.
+      */
+
+      button.addEventListener(
+        'click',
+        () => {
+
+          chooseSeat(seat);
+
+        }
+      );
+
+    }
+
+
+    /*
+       Ghế đã có người.
+    */
+
+    else {
+
+      const label =
+        document.createElement('span');
+
+
+      label.className =
+        'occupied-label';
+
+
+      const name =
+        document.createElement('b');
+
+
+      name.textContent =
+        occupiedSeat.displayName ||
+        occupiedSeat.fullName ||
+        'Đã chọn';
+
+
+      label.appendChild(name);
+
+
+      if (
+        occupiedSeat.roleName
+      ) {
+
+        const role =
+          document.createElement('small');
+
+
+        role.textContent =
+          occupiedSeat.roleName;
+
+
+        label.appendChild(role);
+
+      }
+
+
+      button.appendChild(label);
+
+
+      button.title =
+        occupiedSeat.fullName ||
+        'Đã có học sinh';
+
+
+      /*
+         Ghế occupied không cho chọn.
+      */
+
+      button.disabled =
+        true;
+
+    }
+
+
+    layer.appendChild(button);
+
+
+    renderedCount++;
+
+  }
+
+
+  console.log(
+    'STUDENT:',
+    'Đã render',
+    renderedCount,
+    '/ 48 ghế'
+  );
+
+
+  /*
+     KIỂM TRA BẮT BUỘC
+  */
+
+  if (
+    renderedCount !== 48
+  ) {
+
+    console.error(
+      'LỖI: student.html không tạo đủ 48 ghế!'
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   CLICK CHỌN GHẾ
+   ========================================================= */
+
+function chooseSeat(seat) {
+
+  /*
+     Chỉ Tuần 1 được chọn.
+  */
+
+  if (
+    Number(current.currentWeek) !== 1
+  ) {
+
+    showMessage(
+      'error',
+      'Hiện tại không phải Tuần 1. Học sinh chỉ được chọn chỗ ở Tuần 1.'
+    );
+
+    return;
+
+  }
+
+
+  /*
+     Thiết bị đã chọn.
+  */
+
+  if (hasChosen()) {
+
+    showMessage(
+      'ok',
+      'Thiết bị này đã chọn một chỗ. Hệ thống không cho chọn thêm.'
+    );
+
+    return;
+
+  }
+
+
+  /*
+     Ghế vừa bị người khác chọn.
+  */
+
+  if (
+    current.seats &&
+    current.seats[seat.id]
+  ) {
+
+    showMessage(
+      'error',
+      'Ghế này vừa được người khác chọn. Vui lòng chọn ghế khác.'
+    );
+
+
+    render();
+
+    return;
+
+  }
+
+
+  currentSeat =
+    seat;
+
+
+  $('seatInfo').textContent =
+
+    `Tổ ${seat.team} · ` +
+    `Bàn ${seat.table} · ` +
+    `Ghế ${
+      seat.position === 'T'
+        ? 'trái'
+        : 'phải'
+    }`;
+
+
+  $('studentName').value =
+    '';
+
+
+  $('studentModal')
+    .classList.add('show');
+
+
+  setTimeout(
+    () => {
+      $('studentName').focus();
+    },
+    100
+  );
+
+}
+
+
+/* =========================================================
+   ĐÓNG MODAL
+   ========================================================= */
+
+function closeModal() {
+
+  $('studentModal')
+    .classList.remove('show');
+
+  currentSeat =
+    null;
+
+}
+
+
+/* =========================================================
+   HỦY
+   ========================================================= */
+
+$('cancelSeat')
+  .addEventListener(
+    'click',
+    closeModal
+  );
+
+
+/* =========================================================
+   XÁC NHẬN
+   ========================================================= */
+
+$('confirmSeat')
+  .addEventListener(
+    'click',
+    confirmSeat
+  );
+
+
+async function confirmSeat() {
+
+  if (!currentSeat) {
+    return;
+  }
+
+
+  const fullName =
+    $('studentName')
+      .value
+      .trim();
+
+
+  if (!fullName) {
+
+    alert(
+      'Vui lòng nhập họ và tên học sinh.'
+    );
+
+    $('studentName').focus();
+
+    return;
+
+  }
+
+
+  if (
+    fullName.length < 2
+  ) {
+
+    alert(
+      'Họ tên phải có ít nhất 2 ký tự.'
+    );
+
+    return;
+
+  }
+
+
+  /*
+     Khóa nút tạm thời.
+  */
+
+  $('confirmSeat').disabled =
+    true;
+
+
+  $('confirmSeat').textContent =
+    'Đang lưu...';
+
+
+  try {
+
+    const response =
+      await fetch(
+        '/api/classes/' +
+        encodeURIComponent(classId) +
+        '/choose',
+        {
+
+          method:
+            'POST',
+
+          headers: {
+            'Content-Type':
+              'application/json'
+          },
+
+          body:
+            JSON.stringify({
+
+              seatId:
+                currentSeat.id,
+
+              fullName,
+
+              clientToken
+
+            })
+
+        }
+      );
+
+
+    const data =
+      await response.json();
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.error ||
+        'Không thể chọn chỗ.'
+      );
+
+    }
+
+
+    /*
+       Cập nhật dữ liệu.
+    */
+
+    current =
+      data;
+
+
+    closeModal();
+
+
+    showMessage(
+      'ok',
+      `Đã đăng ký thành công ${currentSeat.id}.`
+    );
+
+
+    /*
+       Render lại toàn bộ 48 ghế.
+    */
+
+    render();
+
+
+  } catch (error) {
+
+    showMessage(
+      'error',
+      error.message
+    );
+
+
+    closeModal();
+
+  } finally {
+
+    $('confirmSeat').disabled =
+      false;
+
+    $('confirmSeat').textContent =
+      'Xác nhận chỗ ngồi';
+
+  }
+
+}
+
+
+/* =========================================================
+   THÔNG BÁO
+   ========================================================= */
+
+function showMessage(
+  type,
+  message
+) {
+
+  const box =
+    $('msg');
+
+
+  box.className =
+    'msg';
+
+
+  if (type === 'error') {
+
+    box.innerHTML =
+      '<span class="error">' +
+      esc(message) +
+      '</span>';
+
+  }
+
+  else {
+
+    box.innerHTML =
+      '<span class="ok">' +
+      esc(message) +
+      '</span>';
+
+  }
+
+}
+
+
+/* =========================================================
+   SOCKET.IO REALTIME
+   ========================================================= */
+
+const socket =
+  io();
+
+
+if (classId) {
+
+  socket.emit(
+    'class:join',
+    classId
+  );
+
+
+  socket.on(
+    'class:update',
+    updatedClass => {
+
+      if (
+        updatedClass &&
+        updatedClass.id === classId
+      ) {
+
+        current =
+          updatedClass;
+
+
+        render();
+
+      }
+
+    }
+  );
+
+
+  socket.on(
+    'class:deleted',
+    () => {
+
+      showMessage(
+        'error',
+        'Lớp này đã được giáo viên xóa.'
+      );
+
+
+      document
+        .querySelectorAll(
+          '.student-seat'
+        )
+        .forEach(
+          seat => {
+            seat.disabled = true;
+          }
+        );
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   RESIZE
+   ========================================================= */
+
+window.addEventListener(
+  'resize',
+  () => {
+
+    if (current) {
+      render();
+    }
+
+  }
+);
+
+
+/* =========================================================
+   NHẤN ENTER TRONG Ô TÊN
+   ========================================================= */
+
+$('studentName')
+  .addEventListener(
+    'keydown',
+    event => {
+
+      if (
+        event.key === 'Enter'
+      ) {
+
+        confirmSeat();
+
+      }
+
+      if (
+        event.key === 'Escape'
+      ) {
+
+        closeModal();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   CLICK NỀN MODAL → ĐÓNG
+   ========================================================= */
+
+$('studentModal')
+  .addEventListener(
+    'click',
+    event => {
+
+      if (
+        event.target ===
+        $('studentModal')
+      ) {
+
+        closeModal();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   START
+   ========================================================= */
+
+loadClass();
+
+</script>
+
+</body>
+</html>

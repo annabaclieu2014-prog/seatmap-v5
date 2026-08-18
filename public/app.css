@@ -1,0 +1,1410 @@
+/* =========================================================
+   SEATMAP V5 — APP.CSS
+   VERSION: REBUILD
+   Dùng chung cho:
+   - index.html
+   - teacher.html
+   - student.html
+
+   SƠ ĐỒ:
+   - classroom.png = nền
+   - seatLayer = lớp chứa 48 vùng ghế
+   - seat = từng vùng click
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+    width: 100%;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #eef2f6;
+    color: #17202a;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.top {
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 12px 18px;
+
+    background: #10243a;
+    color: #ffffff;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, .18);
+}
+
+.top h1 {
+    margin: 0;
+
+    font-size: 20px;
+    line-height: 1.2;
+
+    font-weight: 900;
+}
+
+.top small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #cbd7e4;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   THỐNG KÊ
+   ========================================================= */
+
+.stats {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.stat {
+    min-width: 105px;
+
+    padding: 8px 13px;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #17202a;
+
+    text-align: center;
+}
+
+.stat span {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #687583;
+}
+
+.stat b {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 22px;
+    line-height: 1;
+
+    font-weight: 900;
+}
+
+.statLight {
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.wrap {
+    width: 100%;
+
+    max-width: 1550px;
+
+    margin: 0 auto;
+
+    padding: 16px;
+}
+
+.card {
+    width: 100%;
+
+    margin-bottom: 14px;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e0e8;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 6px 22px rgba(15, 30, 45, .08);
+}
+
+
+/* =========================================================
+   GRID GIÁO VIÊN
+   ========================================================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 330px)
+        minmax(0, 1fr);
+
+    gap: 14px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.formrow {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.input,
+.select {
+    width: auto;
+
+    min-height: 40px;
+
+    padding: 9px 12px;
+
+    border: 1px solid #c9d3dd;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #17202a;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.input:focus,
+.select:focus {
+    border-color: #1778d2;
+
+    box-shadow:
+        0 0 0 3px rgba(23, 120, 210, .12);
+}
+
+.input.full,
+.full {
+    width: 100%;
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.btn {
+    min-height: 40px;
+
+    padding: 10px 14px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background: #1778d2;
+
+    color: #ffffff;
+
+    font-weight: 800;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        transform .08s ease;
+}
+
+.btn:hover {
+    background: #0f66b7;
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+.btn:disabled {
+    opacity: .55;
+
+    cursor: not-allowed;
+}
+
+.btn.danger {
+    background: #c73535;
+}
+
+.btn.danger:hover {
+    background: #a92525;
+}
+
+.btn.gray {
+    background: #e8edf2;
+
+    color: #27313b;
+}
+
+.btn.gray:hover {
+    background: #d9e1e8;
+}
+
+.btn.mini {
+    min-height: 32px;
+
+    padding: 6px 9px;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   DANH SÁCH LỚP
+   ========================================================= */
+
+.list {
+    display: grid;
+
+    gap: 8px;
+}
+
+.classItem {
+    padding: 11px;
+
+    border: 1px solid #d5dde5;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        border-color .15s ease,
+        background .15s ease;
+}
+
+.classItem:hover {
+    border-color: #1778d2;
+
+    background: #f5faff;
+}
+
+.classItem.active {
+    border-color: #1778d2;
+
+    background: #eef7ff;
+}
+
+.classItem b {
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+.classItem small {
+    color: #687583;
+}
+
+
+/* =========================================================
+   SHARE
+   ========================================================= */
+
+.share {
+    display: flex;
+
+    gap: 8px;
+
+    align-items: center;
+}
+
+.share input {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.shareBox {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    gap: 10px;
+
+    align-items: end;
+
+    margin: 10px 0;
+}
+
+.shareBox label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+.shareActions {
+    display: flex;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.msg {
+    margin-top: 8px;
+
+    padding: 10px 12px;
+
+    border-radius: 9px;
+
+    background: #f3f6f8;
+
+    font-size: 14px;
+
+    line-height: 1.45;
+}
+
+.error {
+    color: #a51f1f;
+
+    font-weight: 700;
+}
+
+.ok {
+    color: #146b2f;
+
+    font-weight: 700;
+}
+
+.muted {
+    color: #687583;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   ROLE
+   ========================================================= */
+
+.roleList {
+    display: grid;
+
+    gap: 7px;
+
+    margin-top: 10px;
+}
+
+.roleItem {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 10px;
+
+    border: 1px solid #d5dde5;
+
+    border-radius: 9px;
+
+    background: #fafcfe;
+}
+
+
+/* =========================================================
+   WEEK
+   ========================================================= */
+
+.weekBar {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 0;
+
+    flex-wrap: wrap;
+}
+
+.weekButtons {
+    display: flex;
+
+    gap: 5px;
+
+    flex-wrap: wrap;
+}
+
+.weekBtn {
+    min-width: 60px;
+
+    padding: 8px 10px;
+
+    border: 1px solid #bfcbd6;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #24313d;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.weekBtn:hover {
+    border-color: #1778d2;
+}
+
+.weekBtn.active {
+    background: #1778d2;
+
+    border-color: #1778d2;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   STUDENT WEEK
+   ========================================================= */
+
+.studentWeek {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.studentWeek strong {
+    display: block;
+
+    font-size: 22px;
+}
+
+.studentWeek span:not(.live) {
+    color: #687583;
+
+    font-size: 13px;
+}
+
+.live {
+    flex: 0 0 auto;
+
+    padding: 6px 9px;
+
+    border-radius: 999px;
+
+    background: #eaf7ee;
+
+    color: #146b2f;
+
+    font-size: 11px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   LEGEND
+   ========================================================= */
+
+.legend {
+    display: flex;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+
+    margin-top: 8px;
+}
+
+.pill {
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 30px;
+
+    padding: 6px 10px;
+
+    border: 1px solid #d6dee6;
+
+    border-radius: 999px;
+
+    background: #f8fafc;
+
+    color: #344454;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   =========================================================
+   SƠ ĐỒ LỚP
+   =========================================================
+   ========================================================= */
+
+.stage {
+    position: relative;
+
+    width: 100%;
+
+    /*
+       TỶ LỆ BẮT BUỘC CỦA classroom.png
+       1536 × 1024
+    */
+    aspect-ratio: 1536 / 1024;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: #dfe4e8;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   ẢNH CLASSROOM
+   ========================================================= */
+
+.stage > img {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    /*
+       classroom.png phải khớp chính xác
+       với hệ tọa độ 1536 × 1024.
+    */
+    object-fit: fill;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* =========================================================
+   TIÊU ĐỀ LỚP TRÊN SƠ ĐỒ
+   ========================================================= */
+
+.classTitle,
+.yearTitle {
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 300;
+
+    color: #ffffff;
+
+    font-weight: 900;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, .9);
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    text-align: center;
+}
+
+.classTitle {
+    top: 7%;
+
+    font-size: clamp(
+        18px,
+        2.1vw,
+        34px
+    );
+}
+
+.yearTitle {
+    top: 11.5%;
+
+    color: #ffe19a;
+
+    font-size: clamp(
+        11px,
+        1vw,
+        17px
+    );
+}
+
+
+/* =========================================================
+   NHÃN TỔ
+   ========================================================= */
+
+.movingTeamLabels {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 200;
+
+    pointer-events: none !important;
+
+    user-select: none;
+}
+
+.teamLabel {
+    position: absolute;
+
+    top: 20%;
+
+    transform: translateX(-50%);
+
+    color: #ffe39b;
+
+    font-size: clamp(
+        12px,
+        1.15vw,
+        20px
+    );
+
+    font-weight: 900;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, .9);
+
+    white-space: nowrap;
+
+    pointer-events: none !important;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   LỚP CHỨA 48 GHẾ
+   ========================================================= */
+
+.seatLayer {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 500;
+
+    /*
+       CHO PHÉP CLICK.
+    */
+    pointer-events: auto;
+
+    /*
+       Không để lớp này chặn
+       những vùng khác ngoài seat.
+    */
+    user-select: none;
+}
+
+
+/* =========================================================
+   TỪNG GHẾ
+   ========================================================= */
+
+.seat {
+    position: absolute;
+
+    z-index: 501;
+
+    /*
+       JS sẽ thiết lập:
+       left
+       top
+       width
+       height
+    */
+
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-end;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    pointer-events: auto !important;
+
+    touch-action: manipulation;
+
+    user-select: none;
+
+    outline: none;
+
+    /*
+       Transition nhẹ để nhìn thấy
+       vùng click khi rê chuột.
+    */
+    transition:
+        background .12s ease,
+        border-color .12s ease,
+        transform .08s ease;
+}
+
+
+/* =========================================================
+   GHẾ TRỐNG
+   ========================================================= */
+
+.seat.available {
+    pointer-events: auto !important;
+
+    cursor: pointer;
+
+    /*
+       ĐỂ NHÌN THẤY RÕ 48 VÙNG GHẾ
+       trong quá trình kiểm tra.
+    */
+    border-color: rgba(
+        0,
+        170,
+        70,
+        .65
+    );
+
+    background: rgba(
+        0,
+        200,
+        80,
+        .08
+    );
+}
+
+
+/* =========================================================
+   HOVER GHẾ TRỐNG
+   ========================================================= */
+
+.seat.available:hover {
+    border-color: rgba(
+        0,
+        120,
+        255,
+        1
+    );
+
+    background: rgba(
+        0,
+        150,
+        255,
+        .18
+    );
+
+    box-shadow:
+        0 0 0 2px rgba(
+            0,
+            150,
+            255,
+            .18
+        );
+}
+
+
+/* =========================================================
+   CLICK GHẾ
+   ========================================================= */
+
+.seat.available:active {
+    transform: scale(.97);
+
+    border-color: #1778d2;
+
+    background: rgba(
+        23,
+        120,
+        210,
+        .28
+    );
+}
+
+
+/* =========================================================
+   CHỮ CHỌN CHỖ
+   ========================================================= */
+
+.seat.available::after {
+    content: "🟢 CHỌN CHỖ";
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 94%;
+
+    margin-bottom: 4px;
+
+    padding: 3px 6px;
+
+    border-radius: 5px;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        .94
+    );
+
+    color: #08752a;
+
+    font-size: clamp(
+        7px,
+        .65vw,
+        11px
+    );
+
+    font-weight: 900;
+
+    line-height: 1.1;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 1px 4px rgba(
+            0,
+            0,
+            0,
+            .18
+        );
+
+    /*
+       CỰC KỲ QUAN TRỌNG:
+       chữ không được chặn click.
+    */
+    pointer-events: none;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   GHẾ ĐÃ CÓ HỌC SINH
+   ========================================================= */
+
+.seat.occupied {
+    border-color: rgba(
+        25,
+        117,
+        210,
+        .85
+    );
+
+    background: rgba(
+        25,
+        117,
+        210,
+        .13
+    );
+
+    cursor: not-allowed;
+
+    pointer-events: auto !important;
+}
+
+
+/* =========================================================
+   THÔNG TIN HỌC SINH
+   ========================================================= */
+
+.seat.occupied span {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 1px;
+
+    max-width: 95%;
+
+    margin-bottom: 4px;
+
+    padding: 4px 7px;
+
+    border-radius: 5px;
+
+    background: rgba(
+        0,
+        75,
+        150,
+        .92
+    );
+
+    color: #ffffff;
+
+    font-size: clamp(
+        8px,
+        .75vw,
+        13px
+    );
+
+    font-weight: 900;
+
+    line-height: 1.05;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    user-select: none;
+}
+
+.seat.occupied span b {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.seat.occupied span small {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: #ffe39b;
+
+    font-size: clamp(
+        6px,
+        .52vw,
+        9px
+    );
+
+    font-weight: 700;
+
+    line-height: 1.05;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modalBack {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    display: none;
+
+    place-items: center;
+
+    padding: 20px;
+
+    background: rgba(
+        0,
+        0,
+        0,
+        .62
+    );
+}
+
+.modalBack.show {
+    display: grid;
+}
+
+.modal {
+    width: min(
+        560px,
+        100%
+    );
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    color: #17202a;
+
+    box-shadow:
+        0 20px 60px rgba(
+            0,
+            0,
+            0,
+            .3
+        );
+}
+
+.modal h2 {
+    margin: 0 0 7px;
+
+    font-size: 22px;
+}
+
+.modal p {
+    color: #596674;
+
+    line-height: 1.5;
+}
+
+.modal input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #c9d3dd;
+
+    border-radius: 9px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.modal input:focus {
+    border-color: #1778d2;
+
+    box-shadow:
+        0 0 0 3px rgba(
+            23,
+            120,
+            210,
+            .12
+        );
+}
+
+.actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    margin-top: 14px;
+}
+
+
+/* =========================================================
+   QR MODAL
+   ========================================================= */
+
+.qrModal {
+    position: relative;
+
+    text-align: center;
+}
+
+.qrModal img {
+    display: block;
+
+    width: min(
+        360px,
+        80vw
+    );
+
+    height: auto;
+
+    margin: 10px auto;
+
+    padding: 8px;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+}
+
+.closeX {
+    position: absolute;
+
+    top: 8px;
+    right: 12px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #586674;
+
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+.loginBox {
+    width: min(
+        450px,
+        calc(100% - 30px)
+    );
+
+    margin: 70px auto;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e0e8;
+
+    box-shadow:
+        0 12px 35px rgba(
+            15,
+            30,
+            45,
+            .12
+        );
+}
+
+.loginBox h1 {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   EMPTY / NO DATA
+   ========================================================= */
+
+.empty {
+    padding: 25px;
+
+    border: 1px dashed #c7d1db;
+
+    border-radius: 10px;
+
+    background: #fafcfe;
+
+    color: #687583;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top {
+        position: static;
+    }
+
+    .stage {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 760px) {
+
+    .wrap {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 11px;
+    }
+
+    .top {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .stats {
+        width: 100%;
+    }
+
+    .stat {
+        flex: 1;
+    }
+
+    .shareBox {
+        grid-template-columns: 1fr;
+    }
+
+    .shareActions {
+        width: 100%;
+    }
+
+    .shareActions .btn {
+        flex: 1;
+    }
+
+    .studentWeek {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .teamLabel {
+        top: 19%;
+    }
+
+    .seat.available::after {
+        font-size: 7px;
+
+        padding: 2px 4px;
+    }
+
+    .seat.occupied span {
+        padding: 2px 4px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .top h1 {
+        font-size: 17px;
+    }
+
+    .stat {
+        min-width: 80px;
+
+        padding: 7px;
+    }
+
+    .stat b {
+        font-size: 18px;
+    }
+
+    .legend {
+        gap: 4px;
+    }
+
+    .pill {
+        font-size: 10px;
+
+        padding: 5px 7px;
+    }
+}
